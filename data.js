@@ -22,8 +22,9 @@ const BRAND = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Nicol%C3%A1s+Avellaneda+575%2C+San+Miguel+de+Tucum%C3%A1n',
   logo: 'img/logo/tamarindo-logo.webp',
   favicon: 'img/logo/tamarindo-favicon.png',
-  hours: [],
-  scheduleText: 'Retiro en Av. Nicolás Avellaneda 575 · Horarios a coordinar por WhatsApp',
+  // dias: 0 = domingo … 6 = sábado (índices de Date.getDay())
+  hours: [{ days: [4, 5, 6, 0], open: '20:30', close: '00:00' }],
+  scheduleText: 'Jue a Dom · 20:30 a 00:00 h',
   delivery: 'Retiro en Av. Nicolás Avellaneda 575 · Delivery a coordinar',
   payments: ['Efectivo', 'Transferencia'],
   transferAlias: 'tamarindo.pizzeria',

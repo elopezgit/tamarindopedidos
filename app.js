@@ -324,7 +324,7 @@ function renderStoreStatus() {
   if (!wrap || !text) return;
   wrap.classList.add('is-open');
   wrap.classList.remove('is-closed');
-  text.textContent = 'Consultanos por WhatsApp';
+  text.textContent = BRAND.scheduleText || 'Consultanos por WhatsApp';
 }
 
 /* ─── CATEGORÍAS Y PROMOS ────────────────────────────────────────────────── */
@@ -581,6 +581,21 @@ function renderContactChannels() {
   }).join('');
 }
 
+const WEEKDAY_NAMES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+function renderScheduleInfo() {
+  const shift = (BRAND.hours || [])[0];
+  if (!shift || !Array.isArray(shift.days) || !shift.days.length) return;
+  const names = shift.days.map((day) => WEEKDAY_NAMES[day]);
+  const daysText = names.length > 1
+    ? `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`
+    : names[0];
+  const title = document.getElementById('storeScheduleTitle');
+  const detail = document.getElementById('storeScheduleText');
+  if (title) title.textContent = daysText.charAt(0).toUpperCase() + daysText.slice(1);
+  if (detail) detail.textContent = `${shift.open} a ${shift.close} h · Retiro y delivery`;
+}
+
 function renderStoreInfo() {
   const address = BRAND.address || '';
   const shortAddress = address.split(',')[0] || 'Tucumán';
@@ -602,6 +617,8 @@ function renderStoreInfo() {
 
   const modalAlias = document.getElementById('modalAliasValue');
   if (modalAlias) modalAlias.textContent = BRAND.transferAlias || '';
+
+  renderScheduleInfo();
 }
 
 function renderEventInfo() {
